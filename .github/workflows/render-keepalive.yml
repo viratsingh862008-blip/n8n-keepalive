@@ -2,7 +2,7 @@ name: Render Keepalive
 
 on:
   schedule:
-    # Run every 10 minutes. GitHub may delay scheduled runs during busy periods.
+    # GitHub may delay scheduled runs during busy periods.
     - cron: "*/10 * * * *"
   workflow_dispatch:
 
@@ -18,19 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Check required repository variable
-        shell: bash
-        run: |
-          if [ -z "${{ vars.N8N_HEALTH_URL }}" ]; then
-            echo "::error::Set the repository variable N8N_HEALTH_URL to your n8n health URL."
-            exit 1
-          fi
-
       - name: Ping n8n health endpoint
-        env:
-          HEALTH_URL: ${{ vars.N8N_HEALTH_URL }}
         shell: bash
         run: |
+          HEALTH_URL="https://agency-n8n-2h6w.onrender.com/healthz"
           echo "Checking n8n health endpoint..."
           curl --fail --silent --show-error \
             --max-time 30 \
